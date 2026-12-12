@@ -1,0 +1,276 @@
+{
+  "title": "Sample dungeon: Common sense",
+  "notes": "A built-in sample set of everyday reasoning, logic and math puzzles, so anyone can play without uploading notes.",
+  "questions": [
+    {
+      "id": "sample-easy-1",
+      "difficulty": "easy",
+      "topic": "Time",
+      "question": "How many minutes are there in 2 hours?",
+      "choices": ["120", "100", "60", "200"],
+      "correctIndex": 0,
+      "explanation": "Each hour has 60 minutes, so 2 hours have 2 × 60 = 120 minutes."
+    },
+    {
+      "id": "sample-easy-2",
+      "difficulty": "easy",
+      "topic": "Time",
+      "question": "If today is Monday, what day will it be in 3 days?",
+      "choices": ["Wednesday", "Thursday", "Friday", "Sunday"],
+      "correctIndex": 1,
+      "explanation": "Counting forward from Monday: Tuesday (1), Wednesday (2), Thursday (3)."
+    },
+    {
+      "id": "sample-easy-3",
+      "difficulty": "easy",
+      "topic": "Everyday science",
+      "question": "What happens to an ice cube left on a plate in a warm room?",
+      "choices": ["It gets colder", "It turns straight into steam", "It melts into water", "It stays solid forever"],
+      "correctIndex": 2,
+      "explanation": "Ice melts when it is warmer than 0 °C around it, so it turns into liquid water."
+    },
+    {
+      "id": "sample-easy-4",
+      "difficulty": "easy",
+      "topic": "Everyday science",
+      "question": "Which has more mass: 1 kg of feathers or 1 kg of iron?",
+      "choices": ["The iron", "The feathers", "It depends on the size of the bag", "They have the same mass"],
+      "correctIndex": 3,
+      "explanation": "Both are 1 kg. The feathers take up more space, but their mass is the same."
+    },
+    {
+      "id": "sample-easy-5",
+      "difficulty": "easy",
+      "topic": "Everyday science",
+      "question": "Which of these is a liquid at room temperature?",
+      "choices": ["Water", "Iron", "Wood", "Stone"],
+      "correctIndex": 0,
+      "explanation": "Water is liquid at room temperature; iron, wood and stone are solids."
+    },
+    {
+      "id": "sample-easy-6",
+      "difficulty": "easy",
+      "topic": "Shapes",
+      "question": "How many sides does a triangle have?",
+      "choices": ["2", "3", "4", "6"],
+      "correctIndex": 1,
+      "explanation": "\"Tri\" means three: a triangle has 3 sides and 3 corners."
+    },
+    {
+      "id": "sample-medium-1",
+      "difficulty": "medium",
+      "topic": "Percentages",
+      "question": "A shirt costs 20 coins and is on sale for 25% off. What is the sale price?",
+      "choices": ["5 coins", "16 coins", "15 coins", "18 coins"],
+      "correctIndex": 2,
+      "explanation": "25% of 20 is 5, so the price drops by 5: 20 − 5 = 15 coins."
+    },
+    {
+      "id": "sample-medium-2",
+      "difficulty": "medium",
+      "topic": "Rates",
+      "question": "If 3 pencils cost 6 coins, how much do 5 pencils cost?",
+      "choices": ["8 coins", "12 coins", "15 coins", "10 coins"],
+      "correctIndex": 3,
+      "explanation": "One pencil costs 6 ÷ 3 = 2 coins, so 5 pencils cost 5 × 2 = 10 coins."
+    },
+    {
+      "id": "sample-medium-3",
+      "difficulty": "medium",
+      "topic": "Time",
+      "question": "A train leaves at 9:45 and the trip takes 1 hour and 30 minutes. What time does it arrive?",
+      "choices": ["11:15", "11:30", "11:45", "10:15"],
+      "correctIndex": 0,
+      "explanation": "9:45 plus 1 hour is 10:45, and 30 more minutes is 11:15."
+    },
+    {
+      "id": "sample-medium-4",
+      "difficulty": "medium",
+      "topic": "Number patterns",
+      "question": "What number comes next: 2, 4, 8, 16, …?",
+      "choices": ["24", "32", "20", "18"],
+      "correctIndex": 1,
+      "explanation": "Each number is double the one before it, so after 16 comes 16 × 2 = 32."
+    },
+    {
+      "id": "sample-medium-5",
+      "difficulty": "medium",
+      "topic": "Everyday science",
+      "question": "On a sunny day, when are outdoor shadows shortest?",
+      "choices": ["Early morning", "Late evening", "Around midday", "They stay the same length all day"],
+      "correctIndex": 2,
+      "explanation": "The sun is highest in the sky around midday, and a higher sun casts shorter shadows."
+    },
+    {
+      "id": "sample-medium-6",
+      "difficulty": "medium",
+      "topic": "Logic",
+      "question": "All cats are animals, and Tom is a cat. Which statement must be true?",
+      "choices": ["All animals are cats", "Tom is not an animal", "Tom is the only cat", "Tom is an animal"],
+      "correctIndex": 3,
+      "explanation": "Tom belongs to the group \"cats\", and every cat is an animal, so Tom is an animal."
+    },
+    {
+      "id": "sample-hard-1",
+      "difficulty": "hard",
+      "topic": "Logic puzzles",
+      "question": "A bat and a ball cost 110 coins together. The bat costs 100 coins more than the ball. How much does the ball cost?",
+      "choices": ["5 coins", "10 coins", "50 coins", "15 coins"],
+      "correctIndex": 0,
+      "explanation": "If the ball costs x, the bat costs x + 100, so 2x + 100 = 110 and x = 5. A 10-coin ball would make the bat 110 and the total 120."
+    },
+    {
+      "id": "sample-hard-2",
+      "difficulty": "hard",
+      "topic": "Rates",
+      "question": "5 machines take 5 minutes to make 5 widgets. How long would 100 machines take to make 100 widgets?",
+      "choices": ["100 minutes", "5 minutes", "20 minutes", "1 minute"],
+      "correctIndex": 1,
+      "explanation": "Each machine makes one widget in 5 minutes. 100 machines working at once make 100 widgets in the same 5 minutes."
+    },
+    {
+      "id": "sample-hard-3",
+      "difficulty": "hard",
+      "topic": "Logic puzzles",
+      "question": "A patch of lily pads doubles in size every day and covers the whole lake on day 48. On which day did it cover half the lake?",
+      "choices": ["Day 24", "Day 46", "Day 47", "Day 36"],
+      "correctIndex": 2,
+      "explanation": "It doubles each day, so the day before it covers the whole lake it covers half: day 47."
+    },
+    {
+      "id": "sample-hard-4",
+      "difficulty": "hard",
+      "topic": "Logic puzzles",
+      "question": "A drawer holds 10 black socks and 10 white socks. In the dark, what is the fewest socks you must take to be sure of getting a matching pair?",
+      "choices": ["2", "11", "20", "3"],
+      "correctIndex": 3,
+      "explanation": "With only two colours, the first two socks could differ, but the third must match one of them. So 3 socks guarantee a pair."
+    },
+    {
+      "id": "sample-hard-5",
+      "difficulty": "hard",
+      "topic": "Logic puzzles",
+      "question": "In a race, you overtake the runner in second place. What place are you in now?",
+      "choices": ["2nd", "1st", "3rd", "Last"],
+      "correctIndex": 0,
+      "explanation": "You take the place of the runner you passed, so you are now 2nd. The leader is still ahead of you."
+    },
+    {
+      "id": "sample-hard-6",
+      "difficulty": "hard",
+      "topic": "Number patterns",
+      "question": "What number comes next: 1, 1, 2, 3, 5, 8, …?",
+      "choices": ["11", "13", "12", "16"],
+      "correctIndex": 1,
+      "explanation": "Each number is the sum of the two before it, so the next one is 5 + 8 = 13."
+    },
+    {
+      "id": "sample-hard-7",
+      "difficulty": "hard",
+      "topic": "Time",
+      "question": "On a normal analog clock, what is the smaller angle between the hour hand and the minute hand at 3:15?",
+      "choices": ["0°", "90°", "7.5°", "15°"],
+      "correctIndex": 2,
+      "explanation": "The minute hand points at 3 (90°). The hour hand moves 0.5° per minute, so 15 minutes past 3 it is at 90° + 7.5° = 97.5°. The difference is 7.5°."
+    },
+    {
+      "id": "sample-hard-8",
+      "difficulty": "hard",
+      "topic": "Logic puzzles",
+      "question": "A man with no brothers or sisters points at a photo and says: \"That man's father is my father's son.\" Who is in the photo?",
+      "choices": ["Himself", "His father", "His nephew", "His son"],
+      "correctIndex": 3,
+      "explanation": "He has no siblings, so \"my father's son\" is himself. The photo shows a man whose father is the speaker: his son."
+    },
+    {
+      "id": "sample-hard-9",
+      "difficulty": "hard",
+      "topic": "Logic puzzles",
+      "question": "Cutting a log into 3 pieces takes 6 minutes, making one cut at a time. At the same speed, how long does it take to cut a log into 6 pieces?",
+      "choices": ["15 minutes", "12 minutes", "18 minutes", "10 minutes"],
+      "correctIndex": 0,
+      "explanation": "3 pieces need 2 cuts, so each cut takes 3 minutes. 6 pieces need 5 cuts: 5 × 3 = 15 minutes."
+    },
+    {
+      "id": "sample-hard-10",
+      "difficulty": "hard",
+      "topic": "Logic puzzles",
+      "question": "A straight fence is 100 metres long, with a post every 10 metres, including one at each end. How many posts are there?",
+      "choices": ["10", "11", "9", "12"],
+      "correctIndex": 1,
+      "explanation": "There are 100 ÷ 10 = 10 gaps between posts, and a straight line with 10 gaps has 11 posts."
+    },
+    {
+      "id": "sample-hard-11",
+      "difficulty": "hard",
+      "topic": "Rates",
+      "question": "You drive 60 km to a town at 30 km/h and drive the same 60 km back at 60 km/h. What is your average speed for the whole trip?",
+      "choices": ["45 km/h", "50 km/h", "40 km/h", "35 km/h"],
+      "correctIndex": 2,
+      "explanation": "The trip there takes 2 hours and the trip back takes 1 hour: 120 km in 3 hours is 40 km/h. Averaging 30 and 60 to get 45 ignores that you spent longer at the slow speed."
+    },
+    {
+      "id": "sample-hard-12",
+      "difficulty": "hard",
+      "topic": "Percentages",
+      "question": "A price goes up by 50%, then the new price goes down by 50%. How does the final price compare with the starting price?",
+      "choices": ["The same as at the start", "25% higher than at the start", "50% lower than at the start", "25% lower than at the start"],
+      "correctIndex": 3,
+      "explanation": "Starting at 100: up 50% gives 150, then down 50% of 150 gives 75. That is 25% lower than the start."
+    },
+    {
+      "id": "sample-hard-13",
+      "difficulty": "hard",
+      "topic": "Logic puzzles",
+      "question": "On an island, knights always tell the truth and knaves always lie. A says: \"B is a knave.\" B says: \"A and I are the same type.\" What are A and B?",
+      "choices": ["A is a knight and B is a knave", "Both are knights", "Both are knaves", "A is a knave and B is a knight"],
+      "correctIndex": 0,
+      "explanation": "If B were a knight, A would be a knight too, but then A's claim that B is a knave would be a lie. So B is a knave, B's statement is false, and A is the other type: a knight. A's claim that B is a knave is then true, which fits."
+    },
+    {
+      "id": "sample-hard-14",
+      "difficulty": "hard",
+      "topic": "Logic puzzles",
+      "question": "Three boxes are labelled Apples, Oranges and Mixed, and every label is wrong. You may take out one fruit from one box without looking inside. Which box should you pick from to fix all three labels?",
+      "choices": ["The box labelled Apples", "The box labelled Mixed", "The box labelled Oranges", "It can't be done with one fruit"],
+      "correctIndex": 1,
+      "explanation": "The box labelled Mixed is not mixed, so it holds only one kind. If you draw an apple, it is the Apples box. Then the box labelled Oranges can't be oranges or apples, so it is Mixed, and the last box is Oranges. Drawing an orange works the same way."
+    },
+    {
+      "id": "sample-hard-15",
+      "difficulty": "hard",
+      "topic": "Probability",
+      "question": "You flip two fair coins. What is the probability of getting at least one heads?",
+      "choices": ["1/2", "1/4", "3/4", "2/3"],
+      "correctIndex": 2,
+      "explanation": "The four equally likely outcomes are HH, HT, TH and TT. Only TT has no heads, so the chance of at least one heads is 3/4."
+    },
+    {
+      "id": "sample-hard-16",
+      "difficulty": "hard",
+      "topic": "Probability",
+      "question": "A family has two children, and the older one is a girl. Assuming each child is equally likely to be a boy or a girl, what is the probability that both children are girls?",
+      "choices": ["1/4", "1/3", "2/3", "1/2"],
+      "correctIndex": 3,
+      "explanation": "The older child is already known, so only the younger one is uncertain, and it is a girl half the time: 1/2. (1/3 is the answer to a different question, where you only know at least one child is a girl.)"
+    },
+    {
+      "id": "sample-hard-17",
+      "difficulty": "hard",
+      "topic": "Logic",
+      "question": "Some A are B, and all B are C. Which statement must be true?",
+      "choices": ["Some A are C", "All A are C", "No A are C", "All C are A"],
+      "correctIndex": 0,
+      "explanation": "The A that are B are also C, because every B is a C. So at least some A are C. Nothing is said about the other A, so \"all A are C\" doesn't follow."
+    },
+    {
+      "id": "sample-hard-18",
+      "difficulty": "hard",
+      "topic": "Rates",
+      "question": "A tap fills an empty tank in 3 hours, and an open drain empties a full tank in 6 hours. With both open, how long does it take to fill the empty tank?",
+      "choices": ["2 hours", "6 hours", "4.5 hours", "9 hours"],
+      "correctIndex": 1,
+      "explanation": "Each hour the tap fills 1/3 of the tank and the drain empties 1/6, so the tank gains 1/3 − 1/6 = 1/6 per hour. It is full after 6 hours."
+    }
+  ]
+}

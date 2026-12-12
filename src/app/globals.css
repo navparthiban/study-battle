@@ -1,0 +1,1910 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-pixel: var(--font-dotgothic16), ui-monospace, monospace;
+  --font-readable: var(--font-atkinson), Arial, Helvetica, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--pixel-night);
+  color: var(--pixel-paper);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/*
+ * The pixel look ("Twilight slate"): a soft slate-blue page, cream "paper" boxes with dark ink
+ * text, and thick square borders drawn with box-shadows so the corners stay notched at any size.
+ * Boxes need a few pixels of margin because their borders are drawn outside them.
+ */
+:root {
+  --pixel-night: #363c5a;
+  --pixel-wall: #4d5680;
+  --pixel-floor: #6f7599;
+  --pixel-ink: #262a45;
+  --pixel-paper: #f3ecd6;
+  --pixel-paper-dim: #e2d9bd;
+  --pixel-field: #fffdf5;
+  --pixel-accent: #9b4545;
+  --pixel-warn: #82480a;
+  --pixel-error: #9b1c1c;
+  --pixel-poison: #1f6b2e;
+  --pixel-poison-light: #8fd12c;
+  --pixel-poison-dark: #4f8a1c;
+  --pixel-highlight: #ffe58a;
+  --pixel-focus-ring: #ff7a45;
+  --pixel-hp-green: #3fbf5a;
+  --pixel-hp-yellow: #e0b72b;
+  --pixel-hp-red: #d64545;
+}
+
+@utility pixel-page {
+  background: var(--pixel-night);
+  color: var(--pixel-paper);
+  font-family: var(--font-readable);
+  font-size: 1.25rem;
+  line-height: 1.6;
+
+  /* Short titles keep the pixel font; everything read to play uses the readable one. */
+  & :is(h1, h2) {
+    font-family: var(--font-pixel);
+  }
+}
+
+@utility pixel-box {
+  margin: 4px;
+  background: var(--pixel-paper);
+  color: var(--pixel-ink);
+  box-shadow:
+    -4px 0 0 0 var(--pixel-ink),
+    4px 0 0 0 var(--pixel-ink),
+    0 -4px 0 0 var(--pixel-ink),
+    0 4px 0 0 var(--pixel-ink);
+
+  &[data-active="true"] {
+    box-shadow:
+      -4px 0 0 0 var(--pixel-accent),
+      4px 0 0 0 var(--pixel-accent),
+      0 -4px 0 0 var(--pixel-accent),
+      0 4px 0 0 var(--pixel-accent);
+  }
+}
+
+/* The big box at the bottom of the battle, with the double border of an RPG text box. */
+@utility pixel-dialogue {
+  margin: 4px;
+  padding: 1.25rem 1.5rem;
+  background: var(--pixel-paper);
+  color: var(--pixel-ink);
+  box-shadow:
+    -4px 0 0 0 var(--pixel-ink),
+    4px 0 0 0 var(--pixel-ink),
+    0 -4px 0 0 var(--pixel-ink),
+    0 4px 0 0 var(--pixel-ink),
+    inset 0 0 0 4px var(--pixel-paper),
+    inset 0 0 0 8px var(--pixel-accent);
+}
+
+@utility pixel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  margin: 3px;
+  padding: 0.5rem 1.25rem;
+  background: var(--pixel-paper-dim);
+  color: var(--pixel-ink);
+  font-family: var(--font-readable);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  cursor: pointer;
+  box-shadow:
+    -3px 0 0 0 var(--pixel-ink),
+    3px 0 0 0 var(--pixel-ink),
+    0 -3px 0 0 var(--pixel-ink),
+    0 3px 0 0 var(--pixel-ink),
+    inset 0 -4px 0 0 rgb(38 42 69 / 22%);
+
+  &:hover:not(:disabled) {
+    background: var(--pixel-highlight);
+  }
+  /*
+   * Add the pixel-button-danger class to a button that destroys something: it turns red on hover
+   * and keyboard focus instead of yellow. It lives in this rule because Tailwind drops a
+   * utility that has no declarations of its own.
+   */
+  &.pixel-button-danger:hover:not(:disabled),
+  &.pixel-button-danger:focus-visible:not(:disabled) {
+    background: var(--pixel-error);
+    color: var(--pixel-paper);
+  }
+  &:active:not(:disabled) {
+    transform: translateY(2px);
+  }
+  &:focus-visible {
+    outline: 4px solid var(--pixel-focus-ring);
+    outline-offset: 6px;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* One answer in the 2x2 menu: a pointer appears beside it on hover and keyboard focus. */
+@utility pixel-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  margin: 3px;
+  padding: 0.5rem 1rem 0.5rem 2rem;
+  background: var(--pixel-paper-dim);
+  color: var(--pixel-ink);
+  font-family: var(--font-readable);
+  font-size: 1.25rem;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    -3px 0 0 0 var(--pixel-ink),
+    3px 0 0 0 var(--pixel-ink),
+    0 -3px 0 0 var(--pixel-ink),
+    0 3px 0 0 var(--pixel-ink);
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0.6rem;
+    top: 50%;
+    margin-top: -7px;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 9px solid var(--pixel-accent);
+    visibility: hidden;
+  }
+  &:hover,
+  &:focus-visible {
+    background: var(--pixel-highlight);
+  }
+  &:hover::before,
+  &:focus-visible::before {
+    visibility: visible;
+  }
+  &:focus-visible {
+    outline: 4px solid var(--pixel-focus-ring);
+    outline-offset: 6px;
+  }
+}
+
+/* A text box or text field to type in: a bright paper background with the same ink border. */
+@utility pixel-input {
+  display: block;
+  width: calc(100% - 6px);
+  margin: 3px;
+  padding: 0.6rem 0.75rem;
+  background: var(--pixel-field);
+  color: var(--pixel-ink);
+  font-family: var(--font-readable);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  border-radius: 0;
+  box-shadow:
+    -3px 0 0 0 var(--pixel-ink),
+    3px 0 0 0 var(--pixel-ink),
+    0 -3px 0 0 var(--pixel-ink),
+    0 3px 0 0 var(--pixel-ink);
+
+  &::placeholder {
+    color: rgb(38 42 69 / 55%);
+  }
+  &:focus-visible {
+    outline: 4px solid var(--pixel-focus-ring);
+    outline-offset: 6px;
+  }
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+/* One choice in a radio group: the radio is hidden, and the pointer and accent border show the pick. */
+@utility pixel-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  margin: 3px;
+  padding: 0.5rem 1rem 0.5rem 2rem;
+  background: var(--pixel-paper-dim);
+  color: var(--pixel-ink);
+  font-family: var(--font-readable);
+  font-size: 1.25rem;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    -3px 0 0 0 var(--pixel-ink),
+    3px 0 0 0 var(--pixel-ink),
+    0 -3px 0 0 var(--pixel-ink),
+    0 3px 0 0 var(--pixel-ink);
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0.6rem;
+    top: 50%;
+    margin-top: -7px;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 9px solid var(--pixel-accent);
+    visibility: hidden;
+  }
+  &:hover {
+    background: var(--pixel-highlight);
+  }
+  &:has(input:checked) {
+    background: var(--pixel-highlight);
+    box-shadow:
+      -3px 0 0 0 var(--pixel-accent),
+      3px 0 0 0 var(--pixel-accent),
+      0 -3px 0 0 var(--pixel-accent),
+      0 3px 0 0 var(--pixel-accent);
+  }
+  &:has(input:checked)::before {
+    visibility: visible;
+  }
+  &:has(input:focus-visible) {
+    outline: 4px solid var(--pixel-focus-ring);
+    outline-offset: 6px;
+  }
+  &:has(input:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  /* Visually hidden but still a real input, so the keyboard and screen readers can use it. */
+  & input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* A small triangle: a blinking "more" marker on Continue, or a turn marker beside a name. */
+@utility pixel-arrow-down {
+  display: inline-block;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 9px solid var(--pixel-accent);
+  animation: pixel-blink 1s steps(2, jump-none) infinite;
+}
+
+@utility pixel-arrow-right {
+  display: inline-block;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 9px solid var(--pixel-accent);
+}
+
+@keyframes pixel-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* A title letter falling into place in a few jumps, like a sprite, not a smooth slide. */
+@utility pixel-letter-drop {
+  animation: pixel-letter-drop 0.5s steps(5, end) both;
+}
+
+/* The skip hint waits until most of the title has landed. */
+@utility pixel-arrow-hint {
+  animation: pixel-hint-in 0.1s linear 1.8s both;
+}
+
+@keyframes pixel-letter-drop {
+  from {
+    transform: translateY(-4rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pixel-hint-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@utility pixel-hp-track {
+  height: 14px;
+  margin: 3px;
+  background: #5b6285;
+  box-shadow:
+    -3px 0 0 0 var(--pixel-ink),
+    3px 0 0 0 var(--pixel-ink),
+    0 -3px 0 0 var(--pixel-ink),
+    0 3px 0 0 var(--pixel-ink);
+}
+
+/* The bar drains in steps, like an old game, instead of sliding smoothly. */
+@utility pixel-hp-fill {
+  height: 100%;
+  transition: width 1s steps(12, end);
+}
+
+/* A poisoned bar is striped in two poison greens, so it never looks like a healthy green one. */
+@utility pixel-hp-poisoned {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--pixel-poison-light) 0 4px,
+    var(--pixel-poison-dark) 4px 8px
+  );
+}
+
+/* A poison drop falls off the bottom of the health bar in steps, then starts again. */
+@keyframes fx-bar-drip {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+@utility fx-bar-drip {
+  width: 4px;
+  height: 6px;
+  margin-top: 3px;
+  background: var(--pixel-poison-light);
+  box-shadow:
+    -2px 0 0 0 var(--pixel-poison-dark),
+    2px 0 0 0 var(--pixel-poison-dark);
+  animation: fx-bar-drip 1200ms steps(6, end) infinite;
+}
+
+/*
+ * The battle scene: a cobblestone dungeon wall above, a cobblestone floor below, and an oval platform
+ * for each fighter. The wall tile is cut from stealthix's dungeon tileset (see CREDITS.md); the floor
+ * tile is the same tile recoloured to lighter, softer slate so the fighters stand out on it. Both are
+ * drawn at the stage's pixel size (--px), like the characters. The wall fills the scene's own
+ * background; the floor is a ::before layer over its bottom 44%, with the dark line along its top
+ * edge. The scene must be positioned (it is `relative` where it is used), and the ::before comes
+ * first, so everything else in the scene is drawn over it.
+ */
+@utility pixel-scene {
+  --scene-px: calc(var(--px, 4) * 1px);
+  image-rendering: pixelated;
+  background:
+    url("/sprites/stealthix-dungeon-tileset/wall-cobblestone.png") 0 0 /
+      calc(var(--scene-px) * 40) calc(var(--scene-px) * 22) repeat,
+    var(--pixel-wall);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 56% 0 0 0;
+    border-top: 4px solid var(--pixel-ink);
+    background:
+      url("/sprites/stealthix-dungeon-tileset/floor-cobblestone.png") 0 0 /
+        calc(var(--scene-px) * 40) calc(var(--scene-px) * 22) repeat,
+      var(--pixel-floor);
+    pointer-events: none;
+  }
+  box-shadow:
+    -4px 0 0 0 var(--pixel-ink),
+    4px 0 0 0 var(--pixel-ink),
+    0 -4px 0 0 var(--pixel-ink),
+    0 4px 0 0 var(--pixel-ink);
+}
+
+@utility pixel-platform {
+  border-radius: 50%;
+  background: linear-gradient(#9099c0 0 55%, #6a73a0 55% 100%);
+  box-shadow: 0 6px 0 0 #2f3452;
+}
+
+/*
+ * Battle cutscene motion. Every animation uses steps(), so things jump between a few poses like
+ * a sprite instead of sliding. Distances are in art pixels: --px is how many screen pixels one gets.
+ */
+
+/* The knight runs up to the enemy and, when the scene moves on, back to where he stood. */
+@utility fx-knight-pose {
+  transition: transform 200ms steps(4, end);
+  &[data-away="true"] {
+    transform: translate(calc(var(--px) * 26px), calc(var(--px) * -14px));
+    transition-duration: 250ms;
+  }
+}
+
+/*
+ * The knight breathes: his upper body (and the sword in his hand) dips one art pixel and comes
+ * back, once every 1.2 s, while his legs stay put. --sprite-scale is set by Sprite.
+ */
+@keyframes fx-knight-breathe {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(var(--sprite-scale) * 1px));
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@utility fx-knight-breathe {
+  animation: fx-knight-breathe 1200ms steps(1, end) infinite;
+}
+
+/* The sword turns around the handle, from raised to pointing down, and stays down. */
+@keyframes fx-sword-swing {
+  0% {
+    transform: rotate(-50deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(40deg);
+  }
+  75% {
+    transform: rotate(90deg);
+  }
+  100% {
+    transform: rotate(110deg);
+  }
+}
+
+@utility fx-sword-swing {
+  animation: fx-sword-swing 250ms steps(1, end) forwards;
+}
+
+/* Someone who was hit blinks bright and shakes. */
+@keyframes fx-flash-shake {
+  0%,
+  34%,
+  67% {
+    filter: brightness(3);
+    transform: translateX(calc(var(--px) * -2px));
+  }
+  17%,
+  50%,
+  84% {
+    filter: none;
+    transform: translateX(calc(var(--px) * 2px));
+  }
+  100% {
+    filter: none;
+    transform: none;
+  }
+}
+
+@utility fx-flash-shake {
+  animation: fx-flash-shake 300ms steps(1, end) both;
+}
+
+/* The knight blinks green when the poison ticks: no shake, because nobody hit him. */
+@keyframes fx-poison-flash {
+  0%,
+  34%,
+  67% {
+    filter: sepia(1) hue-rotate(60deg) saturate(4) brightness(1.1);
+  }
+  17%,
+  50%,
+  84%,
+  100% {
+    filter: none;
+  }
+}
+
+@utility fx-poison-flash {
+  animation: fx-poison-flash 300ms steps(1, end) both;
+}
+
+/* The enemy hops out of the way of a swing that misses. */
+@keyframes fx-enemy-sidestep {
+  0% {
+    transform: none;
+  }
+  20%,
+  60% {
+    transform: translate(calc(var(--px) * 10px), calc(var(--px) * -3px));
+  }
+  80% {
+    transform: translate(calc(var(--px) * 4px), calc(var(--px) * -1px));
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@utility fx-enemy-sidestep {
+  animation: fx-enemy-sidestep 450ms steps(1, end) both;
+}
+
+/*
+ * The enemy's attacks. The Zombie runs down the stage to where the knight stands (about 0.25 s
+ * in) and falls back; a ranged enemy rocks back as it fires and the shot crosses the stage.
+ * The Slime is different: see fx-slime-flight below.
+ */
+@keyframes fx-enemy-dash {
+  0% {
+    transform: none;
+  }
+  20% {
+    transform: translate(calc(var(--px) * -13px), calc(var(--px) * 7px));
+  }
+  40% {
+    transform: translate(calc(var(--px) * -29px), calc(var(--px) * 14px));
+  }
+  60%,
+  70% {
+    transform: translate(calc(var(--px) * -44px), calc(var(--px) * 22px));
+  }
+  85% {
+    transform: translate(calc(var(--px) * -22px), calc(var(--px) * 11px));
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@utility fx-enemy-dash {
+  animation: fx-enemy-dash 350ms steps(1, end) both;
+}
+
+@keyframes fx-enemy-recoil {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: translate(calc(var(--px) * 4px), calc(var(--px) * -2px));
+  }
+  60% {
+    transform: translate(calc(var(--px) * -3px), calc(var(--px) * 1px));
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@utility fx-enemy-recoil {
+  animation: fx-enemy-recoil 300ms steps(1, end) both;
+}
+
+/*
+ * The Slime's attack: a second Slime, drawn over the stage, leaps in an arc to the knight and
+ * comes home. Positions are percentages of the stage, so they follow its size. Engulfing (the
+ * knight did not dodge): it lands at double size, see-through enough to show him, and covers him
+ * for 0.4 s, so you can watch him blink inside. Pouncing (he dodged): it lands at normal size, a
+ * little to the right of the spot he left, so there is clear ground between them.
+ * Both end when the cutscene sends the Slime home (data-dodged picks which). The landing height
+ * is the knight's own center: his feet are 10% up from the stage's bottom and he is 16 pixels tall.
+ */
+@keyframes fx-slime-engulf {
+  0% {
+    left: 74%;
+    top: 40%;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  8% {
+    left: 66%;
+    top: 24%;
+  }
+  17% {
+    left: 52%;
+    top: 28%;
+  }
+  26%,
+  67% {
+    left: 27%;
+    top: calc(90% - var(--px) * 8px);
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0.6;
+  }
+  68% {
+    left: 36%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  80% {
+    left: 54%;
+    top: 26%;
+  }
+  91% {
+    left: 68%;
+    top: 28%;
+  }
+  100% {
+    left: 74%;
+    top: 40%;
+  }
+}
+
+@keyframes fx-slime-pounce {
+  0% {
+    left: 74%;
+    top: 40%;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  14% {
+    left: 66%;
+    top: 24%;
+  }
+  28% {
+    left: 52%;
+    top: 28%;
+  }
+  42%,
+  59% {
+    left: 30%;
+    top: calc(90% - var(--px) * 8px);
+    transform: translate(-50%, -50%) scale(1);
+  }
+  60% {
+    left: 38%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  76% {
+    left: 56%;
+    top: 26%;
+  }
+  90% {
+    left: 68%;
+    top: 28%;
+  }
+  100% {
+    left: 74%;
+    top: 40%;
+  }
+}
+
+/* The box is the Slime's whole 32-pixel frame, so growing it grows around the frame's center. */
+@utility fx-slime-flight {
+  width: calc(var(--px) * 32px);
+  height: calc(var(--px) * 32px);
+  animation: fx-slime-engulf 950ms steps(1, end) forwards;
+  &[data-dodged="true"] {
+    animation-name: fx-slime-pounce;
+    animation-duration: 600ms;
+  }
+}
+
+/*
+ * The Slime's explosion special (0.75 s): a second Slime swells and flashes bright on its platform
+ * (to 0.35 s), then leaps in an arc and lands on the knight's spot at 1.4 times its size, where it
+ * disappears as the blast starts. The landing spot is the same as the engulf's, and the same
+ * whether he dodged (he is in the air above it) or not.
+ */
+@keyframes fx-slime-charge {
+  0% {
+    left: 74%;
+    top: 40%;
+    transform: translate(-50%, -50%) scale(1);
+    filter: none;
+    opacity: 1;
+  }
+  10% {
+    transform: translate(-50%, -50%) scale(1.2);
+    filter: brightness(2);
+  }
+  20% {
+    transform: translate(-50%, -50%) scale(1);
+    filter: none;
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(1.3);
+    filter: brightness(2);
+  }
+  40% {
+    transform: translate(-50%, -50%) scale(1.4);
+    filter: none;
+  }
+  47% {
+    left: 66%;
+    top: 24%;
+  }
+  58% {
+    left: 52%;
+    top: 28%;
+  }
+  70% {
+    left: 42%;
+    top: 40%;
+  }
+  84% {
+    left: 33%;
+    top: 62%;
+  }
+  99% {
+    left: 27%;
+    top: calc(90% - var(--px) * 8px);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@utility fx-slime-charge {
+  width: calc(var(--px) * 32px);
+  height: calc(var(--px) * 32px);
+  animation: fx-slime-charge 750ms steps(1, end) forwards;
+}
+
+/*
+ * The blast itself: a hard-edged, eight-sided flash of the Slime's greens, light in the middle,
+ * that grows from the knight's middle (a 16-pixel-tall figure) and fades. The bits fly out of the
+ * same point (PixelBurst).
+ */
+@keyframes fx-explosion-blast {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@utility fx-explosion-blast {
+  top: calc(var(--px) * 8px);
+  width: calc(var(--px) * 30px);
+  height: calc(var(--px) * 30px);
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  background: radial-gradient(circle, #f4ffd0 0 30%, #9be28d 31% 60%, #58c55f 61% 100%);
+  animation: fx-explosion-blast 450ms steps(1, end) both;
+}
+
+/*
+ * The goo drips after the explosion. Each drip is invisible until its own delay, appears on the
+ * screen where it landed, holds there for a quarter of its time, then slides down off the bottom
+ * in ten hard steps (the stage hides what runs past its edge). Its start height is --goo-top.
+ */
+@keyframes fx-goo-drip {
+  0% {
+    top: var(--goo-top);
+    opacity: 1;
+    animation-timing-function: steps(1, end);
+  }
+  25% {
+    top: var(--goo-top);
+    opacity: 1;
+    animation-timing-function: steps(10, end);
+  }
+  100% {
+    top: 118%;
+    opacity: 1;
+  }
+}
+
+@utility fx-goo-drip {
+  opacity: 0;
+  animation: fx-goo-drip 500ms steps(1, end) forwards;
+}
+
+/* The splat is an eight-sided blob, like the blast it came from. */
+@utility fx-goo-splat {
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+
+/* A thin trail above the splat, so a sliding drip looks like it is pulling goo behind it. */
+@utility fx-goo-tail {
+  left: 50%;
+  bottom: 50%;
+  width: calc(var(--px) * 2px);
+  height: calc(var(--px) * 16px);
+  margin-left: calc(var(--px) * -1px);
+}
+
+/* The knight hops up and to the side, out of the way of the attack, then lands again. */
+@keyframes fx-knight-sidestep {
+  0% {
+    transform: none;
+  }
+  20%,
+  60% {
+    transform: translate(calc(var(--px) * -14px), calc(var(--px) * -12px));
+  }
+  80% {
+    transform: translate(calc(var(--px) * -6px), calc(var(--px) * -5px));
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@utility fx-knight-sidestep {
+  animation: fx-knight-sidestep 400ms steps(1, end) both;
+}
+
+/*
+ * The Zombie's ground slam (1 s): it crouches, leaps high toward the knight's platform, lands just
+ * to the right of where the knight stands at 0.45 s (the dash ends at -44, where it touches him,
+ * so -40 is 4 art pixels short of that) and holds the crouch while the ring goes by, then leaps back home.
+ */
+@keyframes fx-zombie-slam {
+  0% {
+    transform: none;
+  }
+  8% {
+    transform: translate(calc(var(--px) * -2px), calc(var(--px) * 4px));
+  }
+  16% {
+    transform: translate(calc(var(--px) * -6px), calc(var(--px) * -14px));
+  }
+  26% {
+    transform: translate(calc(var(--px) * -13px), calc(var(--px) * -26px));
+  }
+  34% {
+    transform: translate(calc(var(--px) * -24px), calc(var(--px) * -30px));
+  }
+  40% {
+    transform: translate(calc(var(--px) * -33px), calc(var(--px) * -16px));
+  }
+  45%,
+  62% {
+    transform: translate(calc(var(--px) * -40px), calc(var(--px) * 22px));
+  }
+  72% {
+    transform: translate(calc(var(--px) * -34px), calc(var(--px) * 4px));
+  }
+  80% {
+    transform: translate(calc(var(--px) * -22px), calc(var(--px) * -8px));
+  }
+  88% {
+    transform: translate(calc(var(--px) * -11px), calc(var(--px) * -4px));
+  }
+  94% {
+    transform: translate(calc(var(--px) * -2px), 0);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@utility fx-zombie-slam {
+  animation: fx-zombie-slam 1000ms steps(1, end) both;
+}
+
+/* The knight hops straight up to clear the ring, as it reaches him. */
+@keyframes fx-knight-hop-over {
+  0% {
+    transform: none;
+  }
+  20%,
+  70% {
+    transform: translateY(calc(var(--px) * -14px));
+  }
+  85% {
+    transform: translateY(calc(var(--px) * -5px));
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@utility fx-knight-hop-over {
+  animation: fx-knight-hop-over 400ms steps(1, end) both;
+}
+
+/*
+ * The slam's dust ring: a flat, chunky oval of dust that starts where the Zombie lands, 20 art
+ * pixels to the knight's right, reaches him at 0.15 s and sweeps on past, growing, then clears.
+ * It is placed at the knight's feet, centered on him.
+ */
+@keyframes fx-dust-ring {
+  0% {
+    transform: translateX(calc(var(--px) * 20px)) scale(0.6);
+    opacity: 1;
+  }
+  30% {
+    transform: translateX(calc(var(--px) * 1px)) scale(1);
+  }
+  60% {
+    transform: translateX(calc(var(--px) * -10px)) scale(1.15);
+  }
+  85% {
+    transform: translateX(calc(var(--px) * -20px)) scale(1.3);
+  }
+  100% {
+    transform: translateX(calc(var(--px) * -26px)) scale(1.3);
+    opacity: 0;
+  }
+}
+
+@utility fx-dust-ring {
+  width: calc(var(--px) * 16px);
+  height: calc(var(--px) * 6px);
+  margin-left: calc(var(--px) * -8px);
+  background: linear-gradient(#efe2c0 0 34%, #c9b38a 34% 67%, #8f7c5a 67% 100%);
+  clip-path: polygon(
+    25% 0,
+    75% 0,
+    75% 17%,
+    88% 17%,
+    88% 33%,
+    100% 33%,
+    100% 67%,
+    88% 67%,
+    88% 83%,
+    75% 83%,
+    75% 100%,
+    25% 100%,
+    25% 83%,
+    12% 83%,
+    12% 67%,
+    0 67%,
+    0 33%,
+    12% 33%,
+    12% 17%,
+    25% 17%
+  );
+  animation: fx-dust-ring 500ms steps(1, end) both;
+}
+
+/* A short, heavy jolt of the whole stage for the slam's crash (the boss's shatter uses the long one). */
+@keyframes fx-slam-shake {
+  0% {
+    translate: calc(var(--px) * -3px) calc(var(--px) * 2px);
+  }
+  25% {
+    translate: calc(var(--px) * 3px) calc(var(--px) * -2px);
+  }
+  50% {
+    translate: calc(var(--px) * -2px) calc(var(--px) * 1px);
+  }
+  75% {
+    translate: calc(var(--px) * 2px) calc(var(--px) * -1px);
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+@utility fx-slam-shake {
+  animation: fx-slam-shake 300ms steps(1, end) both;
+}
+
+/*
+ * The arrow and the magic bolt fly from the enemy to the knight in 0.3 s, then vanish. A shot he
+ * dodged (data-passes) flies on past him instead of stopping at him. Positions are percentages of
+ * the stage, so they follow its size; the arrow is turned to point along its path.
+ */
+@keyframes fx-projectile-fly {
+  from {
+    left: 70%;
+    top: 38%;
+  }
+  to {
+    left: var(--fx-to-left, 30%);
+    top: var(--fx-to-top, 70%);
+  }
+}
+
+@keyframes fx-vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+@utility fx-arrow {
+  width: calc(var(--px) * 14px);
+  height: calc(var(--px) * 2px);
+  background: linear-gradient(90deg, #8a6a3b 0 20%, #e8e0c8 20% 80%, #fff 80% 100%);
+  transform: translate(-50%, -50%) rotate(151deg);
+  animation:
+    fx-projectile-fly 300ms steps(6, end) forwards,
+    fx-vanish 1ms linear 300ms forwards;
+  &[data-passes="true"] {
+    --fx-to-left: 4%;
+    --fx-to-top: 84%;
+  }
+}
+
+@utility fx-bolt {
+  width: calc(var(--px) * 6px);
+  height: calc(var(--px) * 6px);
+  background: #e0b3ff;
+  box-shadow:
+    0 0 0 calc(var(--px) * 1px) #9b4dff,
+    0 0 0 calc(var(--px) * 2px) #4b2680;
+  transform: translate(-50%, -50%);
+  animation:
+    fx-projectile-fly 300ms steps(6, end) forwards,
+    fx-vanish 1ms linear 300ms forwards;
+  &[data-passes="true"] {
+    --fx-to-left: 4%;
+    --fx-to-top: 84%;
+  }
+}
+
+/*
+ * The Witch's summon. She lifts off her feet a little with her staff up and glows purple, and
+ * holds that until the scene moves her on.
+ */
+@keyframes fx-witch-summon {
+  0% {
+    transform: none;
+    filter: none;
+  }
+  30% {
+    transform: translateY(calc(var(--px) * -3px));
+    filter: brightness(1.5);
+  }
+  60%,
+  100% {
+    transform: translateY(calc(var(--px) * -2px));
+    filter: drop-shadow(0 0 calc(var(--px) * 2px) #9b4dff);
+  }
+}
+
+@utility fx-witch-summon {
+  animation: fx-witch-summon 300ms steps(1, end) both;
+}
+
+/*
+ * A purple glow spreads over the knight's platform from its middle, flickers while the arms are
+ * out, and fades as they sink. It is the same size and place as the platform.
+ */
+@keyframes fx-summon-glow {
+  0% {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  8% {
+    transform: scale(0.55);
+  }
+  16% {
+    transform: scale(0.8);
+  }
+  24%,
+  52%,
+  76% {
+    transform: none;
+    filter: none;
+  }
+  40%,
+  64% {
+    transform: none;
+    filter: brightness(1.4);
+  }
+  88% {
+    transform: none;
+    opacity: 0.5;
+  }
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+@utility fx-summon-glow {
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(224 179 255 / 90%) 0 22%,
+    rgb(155 77 255 / 85%) 22% 48%,
+    rgb(75 38 128 / 80%) 48% 70%,
+    transparent 70%
+  );
+  animation: fx-summon-glow 1350ms steps(1, end) both;
+}
+
+/*
+ * One summoned arm. The slot is cut off at the knight's feet line, so the arm seems to come up
+ * through the platform; the cut reaches far out on the other three sides so a leaning arm is
+ * never trimmed. --arm-rest is how far down the arm stays once risen (a shorter arm shows less),
+ * --arm-lean how far it tips toward the knight when it closes. The whole trip takes 950 ms
+ * (ARMS_WINDOW_MS in arms.ts): up by 0.17 s, closed at 0.25 s, sinking from 0.7 s.
+ */
+@utility fx-arm-slot {
+  clip-path: inset(-200% -200% 0 -200%);
+  --arm-pull: calc(var(--px) * 4px);
+  --arm-reach: 1;
+  /* A dodge: nothing to pull on, and the hands lean further to meet over his empty spot. */
+  &[data-dodged="true"] {
+    --arm-pull: 0px;
+    --arm-reach: 1.7;
+  }
+}
+
+@keyframes fx-grasping-arm {
+  0% {
+    transform: translateY(100%);
+  }
+  9% {
+    transform: translateY(60%);
+  }
+  18% {
+    transform: translateY(var(--arm-rest));
+  }
+  26% {
+    transform: translateY(var(--arm-rest)) rotate(calc(var(--arm-lean) * var(--arm-reach)));
+  }
+  34%,
+  74% {
+    transform: translateY(calc(var(--arm-rest) + var(--arm-pull)))
+      rotate(calc(var(--arm-lean) * var(--arm-reach)));
+  }
+  82% {
+    transform: translateY(65%);
+  }
+  90%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/*
+ * The dark edge is a shadow on this layer, because the shape below is cut out with clip-path. It
+ * is half an art pixel thick: a full one would fill the gaps between the fingers.
+ */
+@utility fx-grasping-arm {
+  transform-origin: 50% 100%;
+  filter: drop-shadow(calc(var(--px) * 0.5px) 0 0 var(--pixel-ink))
+    drop-shadow(calc(var(--px) * -0.5px) 0 0 var(--pixel-ink))
+    drop-shadow(0 calc(var(--px) * -0.5px) 0 var(--pixel-ink));
+  animation: fx-grasping-arm 950ms steps(1, end) both;
+}
+
+/*
+ * An open, clawed hand on a forearm, 7 by 13 art pixels, in a sickly bone colour: a long middle
+ * finger and two shorter ones that splay outward, so it reads as a reaching hand and not a fist.
+ */
+@utility fx-arm-shape {
+  background: linear-gradient(90deg, #d5dcb4 0 58%, #8b9a78 58% 100%);
+  clip-path: polygon(
+    0 7.7%,
+    14.3% 7.7%,
+    14.3% 23.1%,
+    28.6% 23.1%,
+    28.6% 38.5%,
+    42.9% 38.5%,
+    42.9% 0,
+    57.1% 0,
+    57.1% 38.5%,
+    71.4% 38.5%,
+    71.4% 23.1%,
+    85.7% 23.1%,
+    85.7% 7.7%,
+    100% 7.7%,
+    100% 23.1%,
+    85.7% 23.1%,
+    85.7% 53.8%,
+    71.4% 53.8%,
+    71.4% 100%,
+    28.6% 100%,
+    28.6% 53.8%,
+    14.3% 53.8%,
+    14.3% 23.1%,
+    0 23.1%
+  );
+}
+
+/*
+ * The arms drag the knight down into his platform: he flashes and shakes as they pull, sinks six
+ * art pixels, struggles, and comes back up with a small hop when they let go. The cut at his feet
+ * line moves up as he moves down, so the part below the platform disappears instead of sliding
+ * over it.
+ */
+@keyframes fx-knight-dragged {
+  0% {
+    filter: brightness(3);
+    transform: translate(calc(var(--px) * -2px), 0);
+    clip-path: inset(-200% -200% 0 -200%);
+  }
+  8% {
+    filter: none;
+    transform: translate(calc(var(--px) * 2px), calc(var(--px) * 2px));
+    clip-path: inset(-200% -200% calc(var(--px) * 2px) -200%);
+  }
+  16% {
+    filter: brightness(3);
+    transform: translate(calc(var(--px) * -2px), calc(var(--px) * 4px));
+    clip-path: inset(-200% -200% calc(var(--px) * 4px) -200%);
+  }
+  24%,
+  38%,
+  54% {
+    filter: none;
+    transform: translate(0, calc(var(--px) * 6px));
+    clip-path: inset(-200% -200% calc(var(--px) * 6px) -200%);
+  }
+  31% {
+    filter: none;
+    transform: translate(calc(var(--px) * -1px), calc(var(--px) * 6px));
+    clip-path: inset(-200% -200% calc(var(--px) * 6px) -200%);
+  }
+  46% {
+    filter: none;
+    transform: translate(calc(var(--px) * 1px), calc(var(--px) * 6px));
+    clip-path: inset(-200% -200% calc(var(--px) * 6px) -200%);
+  }
+  69% {
+    filter: none;
+    transform: translate(0, calc(var(--px) * 3px));
+    clip-path: inset(-200% -200% calc(var(--px) * 3px) -200%);
+  }
+  80% {
+    filter: none;
+    transform: translate(0, calc(var(--px) * -2px));
+    clip-path: inset(-200% -200% 0 -200%);
+  }
+  90%,
+  100% {
+    filter: none;
+    transform: none;
+    clip-path: inset(-200% -200% 0 -200%);
+  }
+}
+
+@utility fx-knight-dragged {
+  animation: fx-knight-dragged 650ms steps(1, end) both;
+}
+
+/*
+ * The knight leaps straight up out of the summoned arms' reach and turns one forward somersault
+ * over them while the hands close on the spot he left, then comes down once they have sunk. He
+ * rises, peaks and falls through a few heights and turns a quarter at a time, so he is never
+ * hanging still. The arms stand 13 art pixels tall and close 180 ms into the leap, when he is
+ * already above them; they are still 4 or 5 pixels out of the platform until the last frame, so
+ * he stays at 6 or higher until then.
+ */
+@keyframes fx-knight-leap-up {
+  0% {
+    transform: none;
+  }
+  5% {
+    transform: translateY(calc(var(--px) * -10px));
+  }
+  10% {
+    transform: translateY(calc(var(--px) * -18px));
+  }
+  20% {
+    transform: translateY(calc(var(--px) * -22px)) rotate(90deg);
+  }
+  35% {
+    transform: translateY(calc(var(--px) * -24px)) rotate(180deg);
+  }
+  50% {
+    transform: translateY(calc(var(--px) * -24px)) rotate(270deg);
+  }
+  65% {
+    transform: translateY(calc(var(--px) * -22px)) rotate(360deg);
+  }
+  78% {
+    transform: translateY(calc(var(--px) * -18px)) rotate(360deg);
+  }
+  89% {
+    transform: translateY(calc(var(--px) * -10px)) rotate(360deg);
+  }
+  96% {
+    transform: translateY(calc(var(--px) * -6px)) rotate(360deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@utility fx-knight-leap-up {
+  animation: fx-knight-leap-up 800ms steps(1, end) both;
+}
+
+/* The knight leaps high and back to clear the Skeleton's three arrows, and holds the top while they pass under him. */
+@keyframes fx-knight-hop-back {
+  0% {
+    transform: none;
+  }
+  20%,
+  75% {
+    transform: translate(calc(var(--px) * -12px), calc(var(--px) * -22px));
+  }
+  90% {
+    transform: translate(calc(var(--px) * -5px), calc(var(--px) * -8px));
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@utility fx-knight-hop-back {
+  animation: fx-knight-hop-back 500ms steps(1, end) both;
+}
+
+/*
+ * The Skeleton's triple arrow: three arrows leave its hand together and fan out in height, one at
+ * the knight's head, one at his chest and one at his feet (the middle one flies the normal arrow's
+ * path). Each is turned to point along its own path: the end heights are percentages of the stage
+ * and the angles are for a stage about 1.5 times as wide as it is tall. They take 0.4 s. When the
+ * knight dodged (data-passes) each flies on past him, lower, at the same speed. Tips are poison
+ * green, with a drip falling from each.
+ */
+@keyframes fx-triple-arrow-fly {
+  from {
+    left: 70%;
+    top: 38%;
+  }
+  to {
+    left: var(--fx-to-left, 30%);
+    top: var(--fx-to-top, 70%);
+  }
+}
+
+@keyframes fx-poison-drip {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(calc(var(--px) * -2px));
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(calc(var(--px) * -4px));
+    opacity: 0;
+  }
+}
+
+@utility fx-triple-arrow {
+  width: calc(var(--px) * 14px);
+  height: calc(var(--px) * 2px);
+  background: linear-gradient(90deg, #8a6a3b 0 20%, #e8e0c8 20% 72%, #5bd35f 72% 100%);
+  transform: translate(-50%, -50%) rotate(var(--fx-angle, 151deg));
+  animation:
+    fx-triple-arrow-fly var(--fx-fly-ms, 400ms) steps(var(--fx-steps, 8), end) forwards,
+    fx-vanish 1ms linear var(--fx-fly-ms, 400ms) forwards;
+  &[data-lane="high"] {
+    --fx-angle: 159deg;
+    --fx-to-top: 62%;
+  }
+  &[data-lane="mid"] {
+    --fx-angle: 152deg;
+    --fx-to-top: 70%;
+  }
+  &[data-lane="low"] {
+    --fx-angle: 147deg;
+    --fx-to-top: 78%;
+  }
+  /* Arrows that miss fly on to the left edge, 66% of the stage instead of 40%, at the same speed. */
+  &[data-passes="true"] {
+    --fx-to-left: 4%;
+    --fx-fly-ms: 660ms;
+    --fx-steps: 13;
+  }
+  &[data-passes="true"][data-lane="high"] {
+    --fx-angle: 157deg;
+    --fx-to-top: 80%;
+  }
+  &[data-passes="true"][data-lane="mid"] {
+    --fx-angle: 154deg;
+    --fx-to-top: 88%;
+  }
+  &[data-passes="true"][data-lane="low"] {
+    --fx-angle: 150deg;
+    --fx-to-top: 96%;
+  }
+  /* The drip hangs off the tip (the arrow's right end) and falls, which is "up" in the arrow's own frame. */
+  &::after {
+    content: "";
+    position: absolute;
+    right: calc(var(--px) * 1px);
+    bottom: 100%;
+    width: calc(var(--px) * 1px);
+    height: calc(var(--px) * 2px);
+    background: #5bd35f;
+    animation: fx-poison-drip 200ms steps(3, end) infinite;
+  }
+}
+
+/* A white slash across the enemy: it grows along its length, then fades. */
+@keyframes fx-slash {
+  0% {
+    transform: translate(-50%, -50%) rotate(-40deg) scaleX(0.2);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(-40deg) scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-40deg) scaleX(1);
+    opacity: 0;
+  }
+}
+
+@utility fx-slash {
+  width: calc(var(--px) * 30px);
+  height: calc(var(--px) * 3px);
+  background: #fff;
+  box-shadow: 0 0 0 calc(var(--px) * 1px) var(--pixel-accent);
+  animation: fx-slash 250ms steps(1, end) both;
+}
+
+/* A damage number that jumps upward over whoever was hit, then stays put. */
+@keyframes fx-damage-number {
+  0% {
+    transform: translate(-50%, 0);
+  }
+  25% {
+    transform: translate(-50%, calc(var(--px) * -4px));
+  }
+  50% {
+    transform: translate(-50%, calc(var(--px) * -8px));
+  }
+  75%,
+  100% {
+    transform: translate(-50%, calc(var(--px) * -10px));
+  }
+}
+
+@utility fx-damage-number {
+  text-shadow:
+    -3px 0 0 var(--pixel-ink),
+    3px 0 0 var(--pixel-ink),
+    0 -3px 0 var(--pixel-ink),
+    0 3px 0 var(--pixel-ink);
+  animation: fx-damage-number 400ms steps(1, end) both;
+}
+
+/*
+ * The knight's sword when he falls: it leaves his hand and drops to the floor in hard steps,
+ * turning around its handle until it lies flat (45 degrees from its raised pose, blade pointing
+ * away from him). --drop-from-x and --drop-from-y say where his hand is, relative to where it lands.
+ */
+@keyframes fx-sword-drop {
+  0% {
+    transform: translate(var(--drop-from-x), var(--drop-from-y)) rotate(0deg);
+  }
+  25% {
+    transform: translate(calc(var(--drop-from-x) * 0.6), calc(var(--drop-from-y) * 0.4))
+      rotate(15deg);
+  }
+  50% {
+    transform: translate(calc(var(--drop-from-x) * 0.3), calc(var(--drop-from-y) * 0.1))
+      rotate(30deg);
+  }
+  75% {
+    transform: translate(0, calc(var(--px) * -1px)) rotate(50deg);
+  }
+  100% {
+    transform: rotate(45deg);
+  }
+}
+
+@utility fx-sword-drop {
+  animation: fx-sword-drop 400ms steps(1, end) both;
+}
+
+@utility fx-sword-lying {
+  transform: rotate(45deg);
+}
+
+/*
+ * Victory: the knight hops twice and the sword lifts from its usual angle until the blade points
+ * straight up, then stays there until the scene ends. `translate` for the hop, so it does not fight
+ * the transform the pose already uses.
+ */
+@keyframes fx-knight-hop {
+  0%,
+  50%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 0 calc(var(--px) * -4px);
+  }
+  75% {
+    translate: 0 calc(var(--px) * -2px);
+  }
+}
+
+@utility fx-knight-hop {
+  animation: fx-knight-hop 400ms steps(1, end) both;
+}
+
+@keyframes fx-sword-raise {
+  0% {
+    transform: none;
+  }
+  40% {
+    transform: translate(0, calc(var(--px) * -1px)) rotate(-20deg);
+  }
+  100% {
+    transform: translate(0, calc(var(--px) * -3px)) rotate(-45deg);
+  }
+}
+
+@utility fx-sword-raise {
+  animation: fx-sword-raise 300ms steps(1, end) both;
+}
+
+/*
+ * A glint that travels up the raised sword: a white band that slides along the blade from the
+ * hilt to the tip in ten hard steps, then rests, once every 1.8 s while the pose is held. It
+ * starts after the sword has finished lifting. The band is cut out by the sword's own pixels
+ * (a mask made from the sword's icon and a diagonal stripe), so it lights only the steel. The
+ * stripe is a layer three times the icon's size whose lines run across the blade; moving it
+ * 2 art pixels right and 2 down moves the band 4 pixels along the blade.
+ * --sheen-sheet is where the sword icon sits on its sheet; --sheen-unit is one art pixel.
+ */
+@keyframes fx-sword-sheen {
+  0% {
+    mask-position:
+      var(--sheen-sheet),
+      calc(var(--sheen-unit) * -6px) calc(var(--sheen-unit) * -6px);
+  }
+  3% {
+    mask-position:
+      var(--sheen-sheet),
+      calc(var(--sheen-unit) * -8px) calc(var(--sheen-unit) * -8px);
+  }
+  6% {
+    mask-position:
+      var(--sheen-sheet),
+      calc(var(--sheen-unit) * -10px) calc(var(--sheen-unit) * -10px);
+  }
+  9% {
+    mask-position:
+      var(--sheen-sheet),
+      calc(var(--sheen-unit) * -12px) calc(var(--sheen-unit) * -12px);
+  }
+  12% {
+    mask-position:
+      var(--sheen-sheet),
+      calc(var(--sheen-unit) * -14px) calc(var(--sheen-unit) * -14px);
+  }
+  15% {
+    mask-position:
+      var(--sheen-sheet),
+      calc(var(--sheen-unit) * -16px) calc(var(--sheen-unit) * -16px);
+  }
+  18% {
+    mask-position:
+      var(--sheen-sheet),
+      calc(var(--sheen-unit) * -18px) calc(var(--sheen-unit) * -18px);
+  }
+  21% {
+    mask-position:
+      var(--sheen-sheet),
+      calc(var(--sheen-unit) * -20px) calc(var(--sheen-unit) * -20px);
+  }
+  24% {
+    mask-position:
+      var(--sheen-sheet),
+      calc(var(--sheen-unit) * -22px) calc(var(--sheen-unit) * -22px);
+  }
+  27% {
+    mask-position:
+      var(--sheen-sheet),
+      calc(var(--sheen-unit) * -24px) calc(var(--sheen-unit) * -24px);
+  }
+  30%,
+  100% {
+    mask-position:
+      var(--sheen-sheet),
+      calc(var(--sheen-unit) * -26px) calc(var(--sheen-unit) * -26px);
+  }
+}
+
+@utility fx-sword-sheen {
+  background: #fff;
+  pointer-events: none;
+  mask-repeat: no-repeat;
+  mask-composite: intersect, add;
+  animation: fx-sword-sheen 1800ms steps(1, end) 400ms infinite both;
+}
+
+/*
+ * The Slime bursts: it squashes flat around its feet (row 21 of its 32-pixel frame) and is gone,
+ * and its bits fly out and fall away. The bits wait a moment so the squash is seen first.
+ */
+@keyframes fx-slime-burst {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  30% {
+    transform: scale(1.2, 0.8);
+  }
+  60% {
+    transform: scale(1.4, 0.55);
+  }
+  85%,
+  100% {
+    transform: scale(1.6, 0.3);
+    opacity: 0;
+  }
+}
+
+@utility fx-slime-burst {
+  transform-origin: 50% calc(var(--px) * 21px);
+  animation: fx-slime-burst 280ms steps(1, end) both;
+}
+
+@keyframes fx-burst-bit {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  1% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  25% {
+    translate: calc(var(--bit-x) * 0.55) calc(var(--bit-y) * 0.55 - var(--px) * 2px);
+  }
+  50% {
+    translate: var(--bit-x) var(--bit-y);
+  }
+  75% {
+    translate: var(--bit-x) calc(var(--bit-y) + var(--px) * 3px);
+  }
+  100% {
+    opacity: 0;
+    translate: var(--bit-x) calc(var(--bit-y) + var(--px) * 6px);
+  }
+}
+
+@utility fx-burst-bit {
+  animation: fx-burst-bit 500ms steps(1, end) var(--bit-delay, 100ms) both;
+}
+
+/*
+ * The boss shatters: the Witch flashes purple three times, then is gone, and her sparks fly out
+ * (they are held back until the last flash ends). The whole stage shakes while it happens, in
+ * `translate` so it does not fight the scene's other motion.
+ */
+@keyframes fx-witch-shatter {
+  0%,
+  33%,
+  66% {
+    filter: brightness(1.7) sepia(1) hue-rotate(235deg) saturate(4);
+  }
+  16%,
+  50%,
+  83% {
+    filter: none;
+  }
+  100% {
+    filter: none;
+    opacity: 0;
+  }
+}
+
+@utility fx-witch-shatter {
+  animation: fx-witch-shatter 1000ms steps(1, end) both;
+}
+
+@keyframes fx-screen-shake {
+  0%,
+  40%,
+  80% {
+    translate: calc(var(--px) * -2px) calc(var(--px) * 1px);
+  }
+  20%,
+  60% {
+    translate: calc(var(--px) * 2px) calc(var(--px) * -1px);
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+@utility fx-screen-shake {
+  animation: fx-screen-shake 1000ms steps(1, end) both;
+}
+
+/*
+ * Cracks spread across the boss's platform from under the Witch's feet outward, in seven hard
+ * steps over 1.4 s, and then stay. The lines are the same width as one art pixel on screen
+ * whatever size the platform is drawn at (non-scaling-stroke).
+ */
+@keyframes fx-platform-cracks {
+  0% {
+    clip-path: inset(0 48% 0 48%);
+  }
+  14% {
+    clip-path: inset(0 40% 0 40%);
+  }
+  28% {
+    clip-path: inset(0 32% 0 32%);
+  }
+  43% {
+    clip-path: inset(0 24% 0 24%);
+  }
+  57% {
+    clip-path: inset(0 16% 0 16%);
+  }
+  71% {
+    clip-path: inset(0 8% 0 8%);
+  }
+  86% {
+    clip-path: inset(0 0% 0 0%);
+  }
+  100% {
+    clip-path: inset(0 0% 0 0%);
+  }
+}
+
+@utility fx-platform-cracks {
+  animation: fx-platform-cracks 1400ms steps(1, end) both;
+}
+
+@utility fx-crack-line {
+  fill: none;
+  stroke: #2f3452;
+  stroke-width: calc(var(--px) * 1px);
+  vector-effect: non-scaling-stroke;
+  & path {
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+@utility fx-crack-edge {
+  fill: none;
+  stroke: #c6cdf0;
+  stroke-width: calc(var(--px) * 1px);
+  & path {
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+/*
+ * Purple light seeps through the cracks as the Witch shatters: it pulses bright, dim, bright, dim
+ * in hard steps over 1.6 s, then is gone. A wide faint halo and a bright thin core are drawn
+ * together. After the scene the cracks stay, but the light does not.
+ */
+@keyframes fx-crack-glow {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@utility fx-crack-glow {
+  fill: none;
+  opacity: 0;
+  animation: fx-crack-glow 1600ms steps(1, end) both;
+  & path {
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+@utility fx-crack-halo {
+  stroke: #9b4dff;
+  stroke-opacity: 0.4;
+  stroke-width: calc(var(--px) * 3px);
+}
+
+@utility fx-crack-core {
+  stroke: #e0b3ff;
+  stroke-width: calc(var(--px) * 1px);
+}
+
+/*
+ * A defeated character sinks two art pixels in two steps and greys out. It uses `translate`, not
+ * `transform`, so it does not fight the mirroring a sprite may already have.
+ */
+@keyframes fx-sprite-defeated {
+  0% {
+    translate: 0 0;
+    filter: none;
+  }
+  50% {
+    translate: 0 calc(var(--px) * 1px);
+    filter: grayscale(0.3);
+  }
+  100% {
+    translate: 0 calc(var(--px) * 2px);
+    filter: grayscale(0.6) brightness(0.8);
+  }
+}
+
+@utility fx-sprite-defeated {
+  animation: fx-sprite-defeated 400ms steps(1, end) both;
+}
+
+/* The whole stage flashes white as a finishing blow lands, in two hard steps, then clears. */
+@keyframes fx-screen-flash {
+  0% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@utility fx-screen-flash {
+  background: #fff;
+  animation: fx-screen-flash 240ms steps(1, end) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-arrow-down {
+    animation: none;
+  }
+  .pixel-hp-fill {
+    transition: none;
+  }
+  /* The poisoned bar keeps its stripes and tag; only the falling drops go. */
+  .fx-bar-drip {
+    display: none;
+  }
+  .fx-knight-breathe {
+    animation: none;
+  }
+  /* The sword is simply held up, without the lift. */
+  .fx-sword-raise {
+    animation: none;
+    transform: translate(0, calc(var(--px) * -3px)) rotate(-45deg);
+  }
+  /* The glint rests halfway up the blade as a still highlight. */
+  .fx-sword-sheen {
+    animation: none;
+    mask-position:
+      var(--sheen-sheet),
+      calc(var(--sheen-unit) * -14px) calc(var(--sheen-unit) * -14px);
+  }
+  /* Still shows who lost, just without the motion: it is already sunk and grey. */
+  .fx-sprite-defeated {
+    animation: none;
+    translate: 0 calc(var(--px) * 2px);
+    filter: grayscale(0.6) brightness(0.8);
+  }
+}

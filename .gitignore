@@ -1,0 +1,32 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+node_modules/
+dist/
+.env
+xcuserdata/
+DerivedData/
+__pycache__/
+.venv/
+
+# Next.js
+/.next/
+/out/
+.env*
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+/coverage
+npm-debug.log*
+!.env.example
+
+# Private: AI session logs and real environment files
+ai-logs/
+.env
+.env.local
