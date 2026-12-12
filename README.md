@@ -1,62 +1,46 @@
 # Study Battle
 
-A web game that turns your study notes into a turn-based monster battle: upload notes, get multiple-choice questions written by an LLM, and fight a boss with them. See `PLAN.md` for the roadmap.
+<img src="docs/images/battle.png" alt="A battle in the sample dungeon: a pixel-art knight faces a green Slime, with health bars for both and a multiple-choice question below" width="480">
 
-Built with Next.js (TypeScript), Tailwind CSS, and Supabase.
+Study Battle is a web game that turns your own study notes into a turn-based monster battle. Upload a PDF or paste your notes, and an AI writes multiple-choice questions from them: right answers land hits and dodge attacks, wrong answers cost you health. It is for students who would rather fight a Dungeon Witch than reread their notes.
 
-## Running locally
+## Try it
 
-Requires Node.js 20 or newer.
+1. Open https://study-battle-navin.vercel.app and sign in with Google.
+2. Press **Play the sample** to start right away with ready-made logic and math puzzles.
+3. To use your own material, press **New dungeon**, add a PDF or paste notes, and pick a difficulty.
+
+You fight through three rooms and then a boss, who brings back the questions you missed. Your dungeons are saved to your account so you can replay them.
+
+Your notes are sent to outside AI services to write the questions, so don't upload anything private. AI-written questions can also be wrong. The app's [privacy page](https://study-battle-navin.vercel.app/privacy) has the details.
+
+## Run it from the code
+
+You need [Node.js](https://nodejs.org) 20.9 or newer, a [Supabase](https://supabase.com) project with Google sign-in turned on, and a Gemini API key. An OpenRouter key is optional, as a backup.
 
 ```bash
 npm install
+cp .env.example .env.local    # then fill in your own keys
 npm run dev
 ```
 
-Then open http://localhost:3000.
-
-## Other commands
+Before the first run, set up the database by following [docs/setup.md](docs/setup.md), which also covers the sample dungeon and deploying. Then open http://localhost:3000.
 
 ```bash
-npm run lint    # check code style and common mistakes
-npm run build   # production build
+npm test         # run the tests
+npm run lint     # check code style and common mistakes
+npm run build    # production build
 ```
 
-## Deploying
+## Built with
 
-Live at https://study-battle-navin.vercel.app, hosted on Vercel (project `study-battle`).
+- Next.js, React and TypeScript, with Tailwind CSS
+- Supabase for the database and Google sign-in
+- Gemini to write the questions, with free OpenRouter models as a backup
+- Vitest for tests, and Vercel for hosting
 
-Vercel does not deploy on push. Deploy from this folder with the Vercel CLI:
+I built it by directing [Claude Code](https://claude.com/claude-code): I decided what to make and tried each feature, and Claude wrote the code. [PLAN.md](PLAN.md) records the decisions and problems along the way.
 
-```bash
-npx vercel login                          # first time only
-npx vercel link --project study-battle    # first time only: connect this folder to the Vercel project
-npx vercel deploy                         # preview: try a branch live at a temporary address
-npx vercel deploy --prod                  # production: only after merging into main
-```
+## License
 
-Every variable in `.env.example` must also be set in the Vercel project's
-Environment Variables (Production and Preview), added with
-`npx vercel env add NAME production`. `.vercelignore` keeps `.env.local` and
-other local-only files from being uploaded.
-
-Sign-in only works on addresses listed in Supabase's Authentication → URL
-Configuration (the Site URL and the Redirect URLs). A stray character in
-either, such as a trailing period, breaks sign-in.
-
-## Database
-
-Run the SQL files in `supabase/migrations/` in order in the Supabase SQL Editor.
-
-### The sample dungeon
-
-The questions for the "Play the sample dungeon" button live in
-`src/lib/questions/sample-set.json` (6 easy, 6 medium, 18 hard). Save them to
-Supabase, or update them after editing the file, with the email of the account
-that should own the row:
-
-```bash
-npm run save-sample -- you@example.com
-```
-
-It needs `SUPABASE_SECRET_KEY` in `.env.local` and is safe to run again.
+You may run the code on your own computer for personal use. All other rights are reserved; see [LICENSE](LICENSE). The sprites and fonts come from other artists and keep their own licenses, listed in [CREDITS.md](CREDITS.md).

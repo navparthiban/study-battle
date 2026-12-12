@@ -18,7 +18,7 @@ npm run lint     # check code style and common mistakes
 npm run build    # production build
 ```
 
-Deploying, database migrations and the sample dungeon are covered in `README.md`. Before writing Next.js code, read `AGENTS.md`: this version differs from older ones.
+Deploying, database migrations and the sample dungeon are covered in `docs/setup.md`. Before writing Next.js code, read `AGENTS.md`: this version differs from older ones.
 
 ## Keeping PLAN.md
 

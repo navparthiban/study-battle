@@ -1,9 +1,11 @@
 Copyright (c) 2026 Navin Parthiban. All rights reserved.
 
 This repository holds the source code of Study Battle. You may use the app
-at its public link. No permission is given to copy, modify, distribute or
-reuse this source code, in whole or in part, without written permission
-from the copyright holder.
+at its public link. You may also download this source code and run it,
+unmodified except for your own configuration values, on your own computer
+for personal, non-commercial use. No other permission is given to copy,
+modify, distribute or reuse this source code, in whole or in part, without
+written permission from the copyright holder.
 
 Third-party art and fonts in this repository are not covered by this notice.
 They keep their own licenses, listed in CREDITS.md.

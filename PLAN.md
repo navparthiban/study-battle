@@ -176,6 +176,8 @@ The owner's design for the battle. Only the turn-based structure is borrowed fro
 
 ## Next
 
+**Update (2026-12-12, later).** The README is rewritten for someone new to the project, with a screenshot the owner took (`docs/images/battle.png`). The database, sample dungeon and deploy steps moved to `docs/setup.md`. `LICENSE` now lets people run the code on their own computer (see Decisions).
+
 **Update (2026-12-12).** The privacy page now calls Study Battle a personal project (dated 12 December 2026), and the README no longer says a GitHub organization owns the repository. Lint, 567 tests and the build pass. The owner checked the page on localhost: "It looks right." **Waiting:** a deploy on his go (the live site has the old wording), and connecting this folder to a GitHub repository of his own (the first commit here was made today). `npm audit` reports two findings in developer tools only (`cross-spawn`, critical; `minimatch`, high), both with a fix available; `npm audit --omit=dev` is 0.
 
 **Update (2026-12-07, end of session).** How the owner wants to be taught is now in `CLAUDE.md`. No code changed. Still waiting on the owner: reading `LICENSE`, and his look at the live banner.
@@ -387,6 +389,7 @@ Not planned yet. Ideas to consider once the basic battle works.
 
 ## Decisions
 
+- **2026-12-12 — `LICENSE` allows running the code on your own computer for personal use** (the owner). The README explains how to run it, which the old wording did not allow. Changing, sharing or reusing the code still needs written permission. The alternative was keeping the stricter wording.
 - **2026-12-12 — The AI session logs (`ai-logs/`) stay out of the published project** (the owner). They stay in `.gitignore`. The alternative was cleaning them for publication (tokens, email addresses, folder paths, then a review of names and personal messages); leaving them out makes that unnecessary. A search of every other file found no secrets outside `.env.local`.
 - **2026-12-02 — No open-source license; the `LICENSE` file says all rights reserved.** The owner: he wants people to be able to use Study Battle, but not to copy how the project is structured ("No license ... I don't want anyone copying it"). Alternatives considered: MIT or Apache 2.0, the GPL, public domain (CC0), and no file at all. All the open ones allow copying, so they did not fit. His direct dependencies are MIT or Apache-2.0, so nothing constrained the choice. The sprites (CC0) and fonts (OFL) keep their own terms. Open question: the repo's GitHub visibility is unknown, and a license does not stop people reading a public repo.
 - **2026-12-02 — Accuracy of generated questions is the harm the owner watches for; he would add guardrails to the AI.** Not built yet. He also would not hand Claude API keys (they live in the git-ignored `.env.local`), because a leak could cost him money.
